@@ -1,0 +1,2 @@
+-r requirements-extraction.txt
+psycopg[binary]==3.3.9
