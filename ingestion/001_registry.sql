@@ -48,3 +48,17 @@ BEGIN
     END IF;
 END
 $$;
+
+CREATE OR REPLACE FUNCTION ingestion.require_desired_activation() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NEW.active_version_id IS NOT NULL
+       AND (TG_OP = 'INSERT' OR NEW.active_version_id IS DISTINCT FROM OLD.active_version_id)
+       AND NEW.active_version_id IS DISTINCT FROM NEW.desired_version_id THEN
+        RAISE EXCEPTION 'Cannot activate superseded revision %', NEW.active_version_id USING ERRCODE = '23514';
+    END IF;
+    RETURN NEW;
+END
+$$;
+
+CREATE OR REPLACE TRIGGER require_desired_activation BEFORE INSERT OR UPDATE OF active_version_id ON ingestion.documents
+FOR EACH ROW EXECUTE FUNCTION ingestion.require_desired_activation();
