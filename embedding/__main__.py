@@ -16,8 +16,9 @@ from chunking.schema import DocumentMetadata
 from chunking.tokenizer import ChunkTokenizer
 from ingestion import registry
 
+from .batch import iter_validated_plans
 from .config import EmbeddingConfig
-from .incremental import migrate_jobs, process_family
+from .incremental import migrate_jobs, process_family, process_saved_plan
 from .migrate import migrate
 from .model import DenseEmbedder, resolve_device
 
@@ -77,6 +78,11 @@ def main():
     run.add_argument("--reuse-saved", action="store_true", help="Stage matching previously validated extraction")
     run.add_argument("--extracted", type=Path, default=Path("data/extracted"))
     run.add_argument("--chunks", type=Path, default=Path("data/chunks"))
+    corpus = commands.add_parser("corpus", help="Embed previously validated chunk files, including historical versions")
+    corpus.add_argument("--chunks", type=Path, default=Path("data/chunks"))
+    corpus.add_argument("--document", action="append", help="Limit to selected document IDs")
+    corpus.add_argument("--device", default="cuda")
+    corpus.add_argument("--precision", choices=("fp16", "fp32"), default="fp16")
     args = parser.parse_args()
     load_dotenv()
     if not (dsn := os.getenv("DATABASE_URL")):
@@ -88,11 +94,18 @@ def main():
             migrate_jobs(connection)
             print("Embedding revision staging is ready")
             return 0
+        embedder = Worker(EmbeddingConfig(device=args.device, precision=args.precision))
+        if args.command == "corpus":
+            failed = False
+            for plan in iter_validated_plans(args.chunks, set(args.document) if args.document else None):
+                result = process_saved_plan(connection, plan, embedder)
+                failed |= result["status"] not in {"ready", "unchanged"}
+                print(json.dumps({"document_id": plan["document"]["document_id"], **result}), flush=True)
+            return int(failed)
         families = list(dict.fromkeys(tuple(value.split("/")) for value in args.family))
         if any(len(parts) != 2 or not all(parts) for parts in families):
             parser.error("Each --family must be STUDY/FAMILY")
         tokenizer = ChunkTokenizer(ChunkingConfig())
-        embedder = Worker(EmbeddingConfig(device=args.device, precision=args.precision))
         results = {}
         for study, family in families:
             if args.reuse_saved:

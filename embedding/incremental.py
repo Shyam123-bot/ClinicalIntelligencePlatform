@@ -2,8 +2,6 @@
 
 from collections import Counter
 from dataclasses import asdict, dataclass
-from hashlib import sha256
-import json
 from pathlib import Path
 from time import monotonic
 from uuid import UUID, uuid4
@@ -11,9 +9,10 @@ from uuid import UUID, uuid4
 from psycopg.types.json import Jsonb
 
 from chunking.pipeline import chunk_document
+from chunking.schema import DocumentMetadata
 
 from .batch import BatchStats, embed_chunks
-from .cache import EmbeddingCache, configuration_fingerprint
+from .cache import EmbeddingCache, profile_fingerprint
 
 
 class LeaseLost(RuntimeError):
@@ -28,17 +27,14 @@ class Claim:
     record: dict
     fingerprint: str
     bundle: dict
+    expected_head: int
+    saved_plan_sha256: str | None
 
 
 def migrate_jobs(conn) -> None:
     with conn.transaction():
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('embedding.revision_jobs'))")
         conn.execute(Path(__file__).with_name("002_revisions.sql").read_text(encoding="utf-8"))
-
-
-def profile_fingerprint(config, backend: str, chunking_fingerprint: str) -> str:
-    fields = (config.model_name, config.model_revision, configuration_fingerprint(config, backend), chunking_fingerprint)
-    return sha256(json.dumps(fields, separators=(",", ":")).encode()).hexdigest()
 
 
 def _head(conn, study_id: str, family_id: str):
@@ -48,43 +44,78 @@ def _head(conn, study_id: str, family_id: str):
         """, (study_id, family_id)).fetchone()
 
 
-def claim_revision(conn, study_id, family_id, profile, lease_seconds) -> tuple[str, Claim | None]:
+def registered_plan_version(conn, plan):
+    document = plan["document"]
+    fingerprint = document["revision_fingerprint"]
+    row = conn.execute("""
+        SELECT id, source_record, present FROM ingestion.versions
+        WHERE study_id=%s AND family_id=%s AND fingerprint=%s
+        """, (document["study_id"], document["family_id"], fingerprint)).fetchone()
+    if row is not None:
+        expected = DocumentMetadata.from_extraction(document, row[1])
+        if expected != DocumentMetadata(**document):
+            raise ValueError(f"Saved plan differs from registered metadata for {document['document_id']}")
+    return row
+
+
+def claim_revision(conn, study_id, family_id, profile, lease_seconds, *, plan=None) -> tuple[str, Claim | None]:
     token = uuid4()
     with conn.transaction():
         head = _head(conn, study_id, family_id)
         if head is None:
             return "unknown_family", None
-        version_id, _, deleted = head
+        desired, _, deleted = head
         if deleted is not None:
             return "deleted", None
-        version = conn.execute("""
-            SELECT source_record, fingerprint FROM ingestion.versions
-            WHERE id=%s AND status='extracted' AND present
-            """, (version_id,)).fetchone()
-        if version is None:
-            return "needs_extraction", None
+        saved_digest = None
+        if plan is None:
+            version_id = desired
+            version = conn.execute("""
+                SELECT source_record, fingerprint FROM ingestion.versions
+                WHERE id=%s AND status='extracted' AND present
+                """, (version_id,)).fetchone()
+            if version is None:
+                return "needs_extraction", None
+        else:
+            registered = registered_plan_version(conn, plan)
+            if registered is None or not registered[2]:
+                return "unregistered_or_removed_revision", None
+            version_id, record, _ = registered
+            version = record, plan["document"]["revision_fingerprint"]
+            saved_digest = plan["output_sha256"]
         row = conn.execute("""
-            INSERT INTO embedding.revision_jobs (version_id, profile_sha256, status, lease_token, lease_until)
-            VALUES (%s, %s, 'running', %s, clock_timestamp() + make_interval(secs => %s))
+            INSERT INTO embedding.revision_jobs
+                (version_id, profile_sha256, status, lease_token, lease_until, saved_plan_sha256)
+            VALUES (%s, %s, 'running', %s, clock_timestamp() + make_interval(secs => %s), %s)
             ON CONFLICT (version_id, profile_sha256) DO UPDATE
-            SET status='running', lease_token=EXCLUDED.lease_token, lease_until=EXCLUDED.lease_until, error=NULL
-            WHERE revision_jobs.status='failed'
-               OR (revision_jobs.status='running' AND revision_jobs.lease_until <= clock_timestamp())
+            SET status='running', lease_token=EXCLUDED.lease_token, lease_until=EXCLUDED.lease_until,
+                saved_plan_sha256=EXCLUDED.saved_plan_sha256, error=NULL
+            WHERE (revision_jobs.saved_plan_sha256 IS NULL OR
+                   revision_jobs.saved_plan_sha256 = EXCLUDED.saved_plan_sha256)
+              AND (revision_jobs.status='failed'
+                   OR (revision_jobs.status='running' AND revision_jobs.lease_until <= clock_timestamp()))
             RETURNING id
-            """, (version_id, profile, token, lease_seconds)).fetchone()
+            """, (version_id, profile, token, lease_seconds, saved_digest)).fetchone()
         if row is None:
-            status, = conn.execute("""
-                SELECT status FROM embedding.revision_jobs WHERE version_id=%s AND profile_sha256=%s
+            status, previous_digest = conn.execute("""
+                SELECT status, saved_plan_sha256 FROM embedding.revision_jobs WHERE version_id=%s AND profile_sha256=%s
                 """, (version_id, profile)).fetchone()
+            if saved_digest and previous_digest and saved_digest != previous_digest:
+                return "saved_plan_changed", None
             return ("unchanged" if status == "ready" else "busy"), None
-        bundle, = conn.execute("SELECT bundle FROM ingestion.versions WHERE id=%s", (version_id,)).fetchone()
-        return "claimed", Claim(row[0], version_id, token, *version, bundle)
+        bundle = plan if plan is not None else conn.execute(
+            "SELECT bundle FROM ingestion.versions WHERE id=%s", (version_id,)).fetchone()[0]
+        return "claimed", Claim(row[0], version_id, token, *version, bundle, desired, saved_digest)
 
 
 def _require_claim(conn, claim: Claim) -> None:
     head = _head(conn, claim.record["study_id"], claim.record["family_id"])
-    if head is None or head[0] != claim.version_id or head[2] is not None:
-        raise LeaseLost(f"Revision {claim.version_id} is no longer desired")
+    if head is None or head[0] != claim.expected_head or head[2] is not None:
+        raise LeaseLost(f"The desired revision changed during job {claim.job_id}")
+    if claim.saved_plan_sha256 and not conn.execute(
+        "SELECT present FROM ingestion.versions WHERE id=%s", (claim.version_id,)
+    ).fetchone()[0]:
+        raise LeaseLost(f"Revision {claim.version_id} was removed from the source inventory")
     if conn.execute("""
         SELECT 1 FROM embedding.revision_jobs
         WHERE id=%s AND status='running' AND lease_token=%s AND lease_until > clock_timestamp() FOR UPDATE
@@ -199,10 +230,27 @@ def process_family(conn, study_id, family_id, tokenizer, embedder, *, lease_seco
                     "added": 0, "obsolete": 0, "gpu_computations_avoided": row[1]}
         return {"status": status}
 
+    return _process_claim(conn, claim, profile, embedder, batch_sizes, lease_seconds, tokenizer)
+
+
+def process_saved_plan(conn, plan, embedder, *, lease_seconds=1800, batch_sizes=None):
+    """Stage a previously validated chunk output without extraction or chunking."""
+    if not conn.autocommit or lease_seconds <= 0:
+        raise ValueError("Use an autocommit connection and a positive lease duration")
+    document = plan["document"]
+    profile = profile_fingerprint(embedder.config, embedder.device.type, plan["chunking_config_fingerprint"])
+    status, claim = claim_revision(conn, document["study_id"], document["family_id"], profile, lease_seconds, plan=plan)
+    if claim is None:
+        return {"status": status}
+    return _process_claim(conn, claim, profile, embedder, batch_sizes, lease_seconds)
+
+
+def _process_claim(conn, claim, profile, embedder, batch_sizes, lease_seconds, tokenizer=None):
     stats = BatchStats()
-    cache = EmbeddingCache(conn, embedder.config, backend=backend)
+    cache = EmbeddingCache(conn, embedder.config, backend=embedder.device.type)
     try:
-        plan = chunk_document(claim.bundle, claim.record, tokenizer, revision_fingerprint=claim.fingerprint)
+        plan = claim.bundle if claim.saved_plan_sha256 else chunk_document(
+            claim.bundle, claim.record, tokenizer, revision_fingerprint=claim.fingerprint)
         if plan["status"] != "complete" or not plan["chunks"]:
             errors = plan["validation"]["errors"]
             raise ValueError(f"Revision has no complete chunk plan: {errors}")
@@ -218,6 +266,13 @@ def process_family(conn, study_id, family_id, tokenizer, embedder, *, lease_seco
         delta = _finish(conn, claim, profile, chunks, cache)
     except LeaseLost:
         return {"status": "superseded_or_lease_lost", "version_id": claim.version_id, "stats": asdict(stats)}
+    except KeyboardInterrupt as error:
+        if claim.saved_plan_sha256:
+            try:
+                _fail(conn, claim, error)
+            except LeaseLost:
+                pass
+        raise
     except Exception as error:
         try:
             _fail(conn, claim, error)

@@ -3,6 +3,7 @@
 from collections import defaultdict
 from dataclasses import asdict
 from hashlib import sha256
+from math import isfinite
 import re
 
 from .context import NOTES, STRUCTURAL, VISUAL_TYPES, SourceSpan, represented, resolve_context, source_text, spans
@@ -30,17 +31,18 @@ def _covered(required: SourceSpan, found: list[tuple[int, int]]) -> bool:
     return cursor >= required.end
 
 
-def _valid_location(location: dict, fmt: str) -> bool:
+def valid_source_location(location: dict, fmt: str) -> bool:
     if fmt == "pdf":
         box = location.get("bbox")
         return (type(location.get("page")) is int and location["page"] > 0 and isinstance(box, list)
-                and len(box) == 4 and box[0] < box[2] and box[1] < box[3]
+                and len(box) == 4 and all(type(value) in (int, float) and isfinite(value) for value in box)
+                and box[0] < box[2] and box[1] < box[3]
                 and location.get("coordinate_system") == "top_left_points")
     if fmt == "docx":
         return all(type(location.get(key)) is int and location[key] > 0 for key in ("block", "authored_page"))
-    return fmt == "xlsx" and bool(location.get("sheet")) and bool(
-        re.fullmatch(r"[A-Z]+[1-9]\d*(?::[A-Z]+[1-9]\d*)?", location.get("range") or location.get("cell") or "")
-    )
+    sheet, address = location.get("sheet"), location.get("range") or location.get("cell")
+    return (fmt == "xlsx" and isinstance(sheet, str) and bool(sheet.strip()) and isinstance(address, str)
+            and bool(re.fullmatch(r"[A-Z]+[1-9]\d*(?::[A-Z]+[1-9]\d*)?", address)))
 
 
 def _table_source(element: dict):
@@ -165,7 +167,7 @@ def validate_chunks(bundle: dict, extracted: dict, document, tokenizer) -> dict:
                                           [first, *(loc for loc in item.get("source_locations", []) if loc != first)])
             if p["source_element_orders"] != orders or locations != expected_locations:
                 raise ValueError("Source locations or orders do not match the recorded extraction")
-            if not all(_valid_location(loc, document.source["format"]) for loc in locations):
+            if not all(valid_source_location(loc, document.source["format"]) for loc in locations):
                 raise ValueError("Invalid source coordinates")
             if any(p.get(key) != value for key, value in metadata.items()) or p["chunking_config_fingerprint"] != config:
                 raise ValueError("Chunk document metadata or configuration differs")

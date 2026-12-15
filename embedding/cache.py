@@ -15,6 +15,7 @@ from .config import EmbeddingConfig
 
 
 LOG = logging.getLogger(__name__)
+NORM_TOLERANCE = 0.002
 
 
 def configuration_fingerprint(config: EmbeddingConfig, backend: str) -> str:
@@ -25,6 +26,11 @@ def configuration_fingerprint(config: EmbeddingConfig, backend: str) -> str:
         raise ValueError("Resolved backend differs from the configured device")
     settings = ("bge-m3-dense-cls-l2-v1", backend, config.precision, config.dimensions, config.max_input_tokens)
     return sha256(json.dumps(settings, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def profile_fingerprint(config: EmbeddingConfig, backend: str, chunking_fingerprint: str) -> str:
+    fields = (config.model_name, config.model_revision, configuration_fingerprint(config, backend), chunking_fingerprint)
+    return sha256(json.dumps(fields, separators=(",", ":")).encode()).hexdigest()
 
 
 class EmbeddingCache:
@@ -71,7 +77,8 @@ class EmbeddingCache:
 
     @staticmethod
     def _normalized(vector: np.ndarray) -> bool:
-        return bool(np.isfinite(vector).all() and abs(np.linalg.norm(vector.astype(np.float64)) - 1) <= 0.002)
+        return bool(np.isfinite(vector).all() and
+                    abs(np.linalg.norm(vector.astype(np.float64)) - 1) <= NORM_TOLERANCE)
 
     def _decode(self, content: str, row: tuple) -> np.ndarray | None:
         expected = (bytes.fromhex(content), self._model, self._revision,

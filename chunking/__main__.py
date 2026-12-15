@@ -11,6 +11,7 @@ from time import perf_counter
 
 from .config import ChunkingConfig
 from .pipeline import chunk_document, input_fingerprint
+from .saved import output_fingerprint as _signature
 from .schema import DocumentMetadata
 from .tokenizer import ChunkTokenizer
 from .validate import validate_chunks
@@ -31,10 +32,6 @@ def _save(path: Path, data: dict) -> None:
             temporary.replace(path)
         finally:
             temporary.unlink(missing_ok=True)
-
-
-def _signature(bundle: dict) -> str:
-    return input_fingerprint({key: value for key, value in bundle.items() if key != "output_sha256"})
 
 
 def _document(record, tokenizer, extracted_path, output_path, *, validate_only, overwrite):
