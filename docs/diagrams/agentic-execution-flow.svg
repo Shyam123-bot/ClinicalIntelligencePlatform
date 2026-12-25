@@ -1,0 +1,395 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="3628" viewBox="0 0 1600 3628" role="img" aria-labelledby="title description">
+<title id="title">Investigation execution flow</title>
+<desc id="description">Agent execution flow for a clinical trial specimen rejection investigation at Site 42. The diagram identifies the data pipeline, specialist handoffs, validation and bounded recovery.</desc>
+<style>.body,.bold{font-family:"Segoe UI",Arial,sans-serif}.bold{font-weight:600}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+<defs><marker id="arrow-model" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#3f4970"/></marker><marker id="arrow-store" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#436370"/></marker><marker id="arrow-code" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#343f3c"/></marker><marker id="arrow-security" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#874236"/></marker><marker id="arrow-retry" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#98502d"/></marker><marker id="arrow-replan" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#245e4b"/></marker><marker id="arrow-normal" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#495652"/></marker><marker id="arrow-main" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#245e4b"/></marker><marker id="arrow-clarify" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#67478b"/></marker></defs>
+<rect x="0" y="0" width="1600" height="3628" fill="#fdfdfb" stroke="none"/>
+<path d="M84 156 L1516 156" fill="none" stroke="#202926" stroke-width="1.5"/>
+<path d="M84 324 L1516 324" fill="none" stroke="#cbd2ce" stroke-width="1"/>
+<rect x="984" y="649" width="530" height="198" fill="#f5f7f4" stroke="none"/>
+<rect x="84" y="581" width="919" height="53" fill="#edf0f6" stroke="none"/>
+<rect x="84" y="581" width="3" height="53" fill="#3f4970" stroke="none"/>
+<path d="M84 875 L1516 875" fill="none" stroke="#cbd2ce" stroke-width="1"/>
+<rect x="84" y="1027" width="919" height="53" fill="#edf0f6" stroke="none"/>
+<rect x="84" y="1027" width="3" height="53" fill="#3f4970" stroke="none"/>
+<rect x="1035" y="908" width="479" height="407" fill="#f5f7f4" stroke="none"/>
+<path d="M1057 1150 L1491 1150" fill="none" stroke="#cbd2ce" stroke-width="1"/>
+<path d="M84 1443 L1516 1443" fill="none" stroke="#cbd2ce" stroke-width="1"/>
+<path d="M558 1503 L558 2098" fill="none" stroke="#cbd2ce" stroke-width="1"/>
+<path d="M1042 1503 L1042 2098" fill="none" stroke="#cbd2ce" stroke-width="1"/>
+<path d="M84 2159 L1516 2159" fill="none" stroke="#cbd2ce" stroke-width="1"/>
+<path d="M1075 2258 L1075 2329" fill="none" stroke="#436370" stroke-width="2"/>
+<rect x="84" y="2366" width="440" height="170" fill="#f3f7f4" stroke="none"/>
+<path d="M84 2557 L1516 2557" fill="none" stroke="#cbd2ce" stroke-width="1"/>
+<path d="M84 2822 L1516 2822" fill="none" stroke="#cbd2ce" stroke-width="1"/>
+<path d="M84 3045 L1516 3045" fill="none" stroke="#cbd2ce" stroke-width="1"/>
+<path d="M84 3459 L1516 3459" fill="none" stroke="#202926" stroke-width="1"/>
+<path d="M610 488 L610 493" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M713 528 L993 528" fill="none" stroke="#874236" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-security)"/>
+<path d="M610 563 L610 573 L458 573 L458 642 L218 642" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M218 735 L218 740 L400 740" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M610 772 L610 783" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M713 818 L955 818 L955 690" fill="none" stroke="#495652" stroke-width="1.65"/>
+<path d="M955 690 L1057 690" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M955 748 L1057 748" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M955 806 L1057 806" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M610 853 L610 899" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1144 820 L1144 879 L696 879 L696 913" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M498 932 L449 932 L449 961 L432 961" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M722 932 L795 932 L795 961" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M487 1013 L673 1013 L673 990 L706 990" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M795 1018 L795 1119 L777 1119" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M610 1170 L610 1187" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M884 990 L951 990 L951 1173 L752 1173" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M610 1237 L610 1247" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M507 1282 L385 1282" fill="none" stroke="#874236" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-security)"/>
+<path d="M976 1111 L1034 1111" fill="none" stroke="#436370" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-store)"/>
+<path d="M932 1203 L1008 1203 L1008 1134 L1034 1134" fill="none" stroke="#436370" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-store)"/>
+<path d="M610 1317 L610 1332" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1034 1284 L991 1284 L991 1370 L945 1370" fill="none" stroke="#436370" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-store)"/>
+<path d="M318 1611 L318 1630" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M318 1748 L318 1767" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M318 1857 L318 1863" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M318 1927 L318 1934" fill="none" stroke="#98502d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-retry)"/>
+<path d="M523 1971 L550 1971 L550 1664 L469 1664" fill="none" stroke="#98502d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-retry)"/>
+<path d="M226 1895 L100 1895 L100 2083 L147 2083" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M410 1895 L494 1895 L494 1898 L523 1898 L523 2065 L440 2065" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M800 1611 L800 1630" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M800 1748 L800 1767" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M800 1838 L800 1844" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M800 1908 L800 1934" fill="none" stroke="#98502d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-retry)"/>
+<path d="M1005 1971 L1032 1971 L1032 1664 L951 1664" fill="none" stroke="#98502d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-retry)"/>
+<path d="M708 1876 L582 1876 L582 2083 L629 2083" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M892 1876 L976 1876 L976 1898 L1005 1898 L1005 2065 L922 2065" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M1282 1611 L1282 1630" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1282 1764 L1282 1767" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1282 1838 L1282 1844" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1282 1908 L1282 1934" fill="none" stroke="#98502d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-retry)"/>
+<path d="M1487 1971 L1514 1971 L1514 1664 L1433 1664" fill="none" stroke="#98502d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-retry)"/>
+<path d="M1190 1876 L1064 1876 L1064 2083 L1111 2083" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1374 1876 L1458 1876 L1458 1898 L1487 1898 L1487 2065 L1404 2065" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M610 1409 L610 1497 L318 1497 L318 1537" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M610 1409 L610 1497 L800 1497 L800 1537" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M994 2114 L1048 2114 L1048 1519 L1282 1519 L1282 1537" fill="none" stroke="#436370" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-store)"/>
+<path d="M318 2124 L318 2179 L597.56 2179 L597.56 2188" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M800 2124 L800 2179 L800.0 2179 L800.0 2188" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1282 2124 L1282 2179 L1002.44 2179 L1002.44 2188" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M912 2225 L1053 2225 L1053 2274 L1074 2274" fill="none" stroke="#436370" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-store)"/>
+<path d="M800 2283 L800 2288" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1074 2319 L1015 2319 L1015 2328 L925 2328" fill="none" stroke="#436370" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#arrow-store)"/>
+<path d="M800 2362 L800 2372" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M685 2411 L525 2411" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-replan)"/>
+<path d="M84 2411 L49 2411 L49 1181 L512 1181" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-replan)"/>
+<path d="M915 2411 L1145 2411" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M800 2450 L800 2492 L557 2492 L557 2574 L528 2574 L528 2607" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1273 2446 L1273 2526 L420 2526 L420 2588" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M527 2624 L653 2624" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M958 2624 L1100 2624" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1267 2700 L1267 2709" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1164 2744 L988 2744" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1370 2744 L1436 2744" fill="none" stroke="#874236" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-security)"/>
+<path d="M934 2763 L934 2802 L296 2802 L296 2856" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M448 2892 L637 2892" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M953 2893 L1085 2893" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M1291 2893 L1330 2893" fill="none" stroke="#245e4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+<path d="M1188 2928 L1188 2952" fill="none" stroke="#874236" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-security)"/>
+<path d="M296 2950 L296 2962" fill="none" stroke="#495652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+<path d="M464 3133 L660 3133" fill="none" stroke="#67478b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-clarify)"/>
+<path d="M925 3133 L1145 3133" fill="none" stroke="#67478b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-clarify)"/>
+<path d="M1286 3200 L1286 3228" fill="none" stroke="#67478b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-clarify)"/>
+<path d="M1141 3266 L941 3266" fill="none" stroke="#67478b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-clarify)"/>
+<path d="M649 3266 L413 3266" fill="none" stroke="#67478b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-clarify)"/>
+<path d="M295 3304 L295 3349" fill="none" stroke="#67478b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-clarify)"/>
+<path d="M359 3283 L501 3283 L501 3386 L611 3386" fill="none" stroke="#67478b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-clarify)"/>
+<text x="84" y="66" class="mono" font-size="16" fill="#245e4b" text-anchor="start">CLINICAL TRIAL OPERATIONS INTELLIGENCE PLATFORM</text>
+<text x="84" y="130" class="bold" font-size="53" fill="#202926" text-anchor="start">Investigation execution flow</text>
+<text x="84" y="187" class="mono" font-size="16" fill="#245e4b" text-anchor="start">SITE 42</text>
+<text x="265" y="188" class="body" font-size="24" fill="#202926" text-anchor="start">“Why did specimen rejection rates increase at Site 42 last month,</text>
+<text x="265" y="220" class="body" font-size="24" fill="#202926" text-anchor="start">and which clinical protocol requirements were violated?”</text>
+<text x="84" y="264" class="mono" font-size="16" fill="#245e4b" text-anchor="start">DATA PIPELINE</text>
+<text x="265" y="265" class="body" font-size="18" fill="#495652" text-anchor="start">Registry, extraction, chunking, BGE-M3 and BM25.</text>
+<text x="265" y="289" class="body" font-size="18" fill="#495652" text-anchor="start">Qdrant publication and HNSW tested on disposable collections.</text>
+<text x="926.5" y="238" class="mono" font-size="15" fill="#874236" text-anchor="start">GLiNER</text>
+<text x="926.5" y="265" class="bold" font-size="24" fill="#202926" text-anchor="start">Document ingestion</text>
+<text x="926.5" y="287" class="body" font-size="18" fill="#495652" text-anchor="start">Injection and PII detection → Python policy.</text>
+<text x="84" y="353" class="mono" font-size="17" fill="#245e4b" text-anchor="start">Intake &amp; access</text>
+<text x="610" y="363" class="mono" font-size="15" fill="#874236" text-anchor="middle">SECURITY</text>
+<text x="610" y="390" class="bold" font-size="24" fill="#202926" text-anchor="middle">Authenticate and screen</text>
+<text x="610" y="412" class="body" font-size="18" fill="#495652" text-anchor="middle">Microsoft Entra ID · study and document permissions</text>
+<text x="610" y="434" class="body" font-size="18" fill="#495652" text-anchor="middle">GLiNER Guard Omni (307M) · self-hosted on GPU 3</text>
+<text x="610" y="456" class="body" font-size="18" fill="#495652" text-anchor="middle">User input: injection, content safety and PII detection</text>
+<text x="610" y="478" class="body" font-size="18" fill="#495652" text-anchor="middle">Python blocks, quarantines or redacts per policy.</text>
+<path d="M507.5 528 L610 494.0 L712.5 528 L610 562.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="610" y="534" class="bold" font-size="17" fill="#202926" text-anchor="middle">Clear to proceed?</text>
+<text x="1002.0" y="526" class="bold" font-size="24" fill="#202926" text-anchor="start">Reject request</text>
+<text x="1002.0" y="548" class="body" font-size="18" fill="#495652" text-anchor="start">End the request.</text>
+<text x="105" y="604" class="bold" font-size="21" fill="#3f4970" text-anchor="start">Query understanding</text>
+<text x="105" y="625" class="body" font-size="16" fill="#495652" text-anchor="start">Qwen3-4B reads the request and selects a route.</text>
+<text x="610" y="648" class="mono" font-size="15" fill="#3f4970" text-anchor="middle">Qwen3-4B · ONE CALL</text>
+<text x="610" y="675" class="bold" font-size="24" fill="#202926" text-anchor="middle">Resolve intent and route</text>
+<text x="610" y="697" class="body" font-size="18" fill="#495652" text-anchor="middle">Resolve references and classify standalone vs. follow-up.</text>
+<text x="610" y="719" class="body" font-size="18" fill="#495652" text-anchor="middle">Extract intent, complexity, entities and metadata.</text>
+<text x="610" y="741" class="body" font-size="18" fill="#495652" text-anchor="middle">Rewrite, expand, decompose and flag ambiguities.</text>
+<text x="610" y="763" class="body" font-size="18" fill="#495652" text-anchor="middle">Return the route and memory_requirement.</text>
+<text x="218" y="655" class="mono" font-size="15" fill="#436370" text-anchor="middle">CONTEXT</text>
+<text x="218" y="682" class="bold" font-size="24" fill="#202926" text-anchor="middle">Load conversation</text>
+<text x="218" y="704" class="body" font-size="18" fill="#495652" text-anchor="middle">Authorize and screen history</text>
+<text x="218" y="726" class="body" font-size="18" fill="#495652" text-anchor="middle">and summary. Denial → reject.</text>
+<path d="M507.5 818 L610 784.0 L712.5 818 L610 852.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="610" y="824" class="bold" font-size="17" fill="#202926" text-anchor="middle">Which route?</text>
+<text x="1068.0" y="694" class="bold" font-size="24" fill="#202926" text-anchor="start">Answer directly</text>
+<text x="1068.0" y="716" class="body" font-size="18" fill="#495652" text-anchor="start">Draft a reply → Response checks.</text>
+<text x="1068.0" y="752" class="bold" font-size="24" fill="#202926" text-anchor="start">Prepare clarification</text>
+<text x="1068.0" y="774" class="body" font-size="18" fill="#495652" text-anchor="start">Response checks → wait for next turn.</text>
+<text x="1068.0" y="810" class="bold" font-size="24" fill="#202926" text-anchor="start">Select one specialist</text>
+<text x="1068.0" y="832" class="body" font-size="18" fill="#495652" text-anchor="start">Use the memory gate and scheduler.</text>
+<text x="84" y="904" class="mono" font-size="17" fill="#245e4b" text-anchor="start">Memory selection · Python</text>
+<path d="M498.5 932 L610 900.0 L721.5 932 L610 964.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="610" y="938" class="bold" font-size="17" fill="#202926" text-anchor="middle">memory_requirement</text>
+<text x="274" y="971" class="bold" font-size="24" fill="#202926" text-anchor="middle">Retrieve selected memories</text>
+<text x="274" y="993" class="body" font-size="18" fill="#495652" text-anchor="middle">Python · BGE-M3 + Qdrant · facts or past cases.</text>
+<text x="274" y="1015" class="body" font-size="18" fill="#495652" text-anchor="middle">Check owner, permissions, freshness and validity.</text>
+<path d="M707.0 990 L795 962.0 L883.0 990 L795 1018.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="795" y="996" class="bold" font-size="17" fill="#202926" text-anchor="middle">Complex route?</text>
+<text x="1057" y="902" class="mono" font-size="15" fill="#436370" text-anchor="start">Saved preferences available on every route.</text>
+<text x="105" y="1050" class="bold" font-size="21" fill="#3f4970" text-anchor="start">Supervisor planning</text>
+<text x="105" y="1071" class="body" font-size="16" fill="#495652" text-anchor="start">Qwen3-8B turns the understood request into tasks.</text>
+<text x="610" y="1092" class="mono" font-size="15" fill="#3f4970" text-anchor="middle">Qwen3-8B · SUPERVISOR</text>
+<text x="610" y="1119" class="bold" font-size="24" fill="#202926" text-anchor="middle">Build the investigation plan</text>
+<text x="610" y="1141" class="body" font-size="18" fill="#495652" text-anchor="middle">Use the resolved request, scope and admitted context.</text>
+<text x="610" y="1163" class="body" font-size="18" fill="#495652" text-anchor="middle">Return task IDs, agents, arguments, dependencies and expected outputs.</text>
+<text x="610" y="1206" class="bold" font-size="24" fill="#202926" text-anchor="middle">Validate the plan in Python</text>
+<text x="610" y="1228" class="body" font-size="18" fill="#495652" text-anchor="middle">Check task graph, arguments, authorization and remaining budgets.</text>
+<text x="199" y="1218" class="bold" font-size="24" fill="#202926" text-anchor="middle">Open investigation</text>
+<text x="199" y="1240" class="body" font-size="18" fill="#495652" text-anchor="middle">Record scope, context and budgets.</text>
+<path d="M507.5 1282 L610 1248.0 L712.5 1282 L610 1316.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="610" y="1288" class="bold" font-size="17" fill="#202926" text-anchor="middle">Valid plan?</text>
+<text x="215" y="1286" class="bold" font-size="24" fill="#202926" text-anchor="middle">Block dispatch</text>
+<text x="215" y="1308" class="body" font-size="18" fill="#495652" text-anchor="middle">If prohibited, stop and record failure.</text>
+<text x="215" y="1330" class="body" font-size="18" fill="#495652" text-anchor="middle">Other failure → evidence assessment.</text>
+<text x="1061.0" y="946" class="bold" font-size="24" fill="#202926" text-anchor="start">Investigation state</text>
+<text x="1061.0" y="970" class="body" font-size="18" fill="#495652" text-anchor="start">ID, objective, conversation and relevant memories</text>
+<text x="1061.0" y="994" class="body" font-size="18" fill="#495652" text-anchor="start">Task graph and pending / running / succeeded / failed</text>
+<text x="1061.0" y="1018" class="body" font-size="18" fill="#495652" text-anchor="start">Citations, SQL results, analysis and dataset references</text>
+<text x="1061.0" y="1106" class="body" font-size="18" fill="#495652" text-anchor="start">Checks, failures, evidence gaps and pending clarification</text>
+<text x="1061.0" y="1130" class="body" font-size="18" fill="#495652" text-anchor="start">Retry and replan counts, active time and remaining tasks</text>
+<text x="1061.0" y="1183" class="bold" font-size="24" fill="#202926" text-anchor="start">PostgreSQL checkpoints</text>
+<text x="1061.0" y="1205" class="body" font-size="18" fill="#495652" text-anchor="start">LangGraph persists state after updates.</text>
+<text x="1061.0" y="1255" class="bold" font-size="24" fill="#202926" text-anchor="start">Internal dataset storage</text>
+<text x="1061.0" y="1277" class="body" font-size="18" fill="#495652" text-anchor="start">State carries authorized references to large datasets.</text>
+<text x="610" y="1348" class="mono" font-size="15" fill="#343f3c" text-anchor="middle">LANGGRAPH</text>
+<text x="610" y="1375" class="bold" font-size="24" fill="#202926" text-anchor="middle">Schedule execution waves</text>
+<text x="610" y="1397" class="body" font-size="18" fill="#495652" text-anchor="middle">Run only ready work within remaining budgets. Site 42 starts A and B in parallel.</text>
+<text x="84" y="1472" class="mono" font-size="17" fill="#245e4b" text-anchor="start">Specialist execution</text>
+<text x="1516" y="1472" class="mono" font-size="15" fill="#874236" text-anchor="end">NEW UNTRUSTED CONTENT → GLiNER INJECTION + PII CHECKS BEFORE MODEL OR STATE</text>
+<text x="1516" y="1497" class="mono" font-size="15" fill="#874236" text-anchor="end">RECHECK SCOPE AT EACH TOOL CALL. PYTHON BLOCKS PROHIBITED OPERATIONS BEFORE RETRY.</text>
+<text x="84" y="1493" class="mono" font-size="14" fill="#67478b" text-anchor="start">A / B / C → [C] FOR CLARIFICATION</text>
+<text x="318" y="1554" class="mono" font-size="15" fill="#3f4970" text-anchor="middle">A · WAVE 1 · Qwen3-8B</text>
+<text x="318" y="1581" class="bold" font-size="24" fill="#202926" text-anchor="middle">Document agent</text>
+<text x="318" y="1603" class="body" font-size="18" fill="#495652" text-anchor="middle">Find the protocol clauses in force.</text>
+<text x="318" y="1643" class="mono" font-size="15" fill="#343f3c" text-anchor="middle">TOOLS</text>
+<text x="318" y="1670" class="bold" font-size="24" fill="#202926" text-anchor="middle">Retrieve and rank</text>
+<text x="318" y="1692" class="body" font-size="18" fill="#495652" text-anchor="middle">Search BGE-M3 and BM25, 50 hits each. Filter by</text>
+<text x="318" y="1714" class="body" font-size="18" fill="#495652" text-anchor="middle">study, scope, published revision and generation.</text>
+<text x="318" y="1736" class="body" font-size="18" fill="#495652" text-anchor="middle">RRF fusion and cross-encoder reranking.</text>
+<text x="318" y="1780" class="mono" font-size="15" fill="#3f4970" text-anchor="middle">EVIDENCE CHECK</text>
+<text x="318" y="1807" class="bold" font-size="24" fill="#202926" text-anchor="middle">Assess coverage</text>
+<text x="318" y="1829" class="body" font-size="18" fill="#495652" text-anchor="middle">Inspect authorized parent sections or images.</text>
+<text x="318" y="1851" class="body" font-size="18" fill="#495652" text-anchor="middle">Visual descriptions remain provisional.</text>
+<path d="M226.5 1895 L318 1864.0 L409.5 1895 L318 1926.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="318" y="1901" class="bold" font-size="17" fill="#202926" text-anchor="middle">Sufficient?</text>
+<text x="318" y="1950" class="mono" font-size="15" fill="#98502d" text-anchor="middle">≤ 2 RETRIES PER TASK</text>
+<text x="318" y="1977" class="bold" font-size="24" fill="#202926" text-anchor="middle">Local recovery</text>
+<text x="318" y="1999" class="body" font-size="18" fill="#495652" text-anchor="middle">1  Reformulate using prior queries, hits and gaps.</text>
+<text x="318" y="2021" class="body" font-size="18" fill="#495652" text-anchor="middle">2  Raise each depth to 100. Fetch parents if needed.</text>
+<text x="318" y="2043" class="body" font-size="18" fill="#495652" text-anchor="middle">     Relax only optional filters.</text>
+<text x="318" y="2091" class="bold" font-size="24" fill="#202926" text-anchor="middle">Evidence and citations</text>
+<text x="318" y="2113" class="body" font-size="18" fill="#495652" text-anchor="middle">Deduplicate. Preserve partial findings and gaps.</text>
+<text x="800" y="1554" class="mono" font-size="15" fill="#3f4970" text-anchor="middle">B · WAVE 1 · XiYanSQL-QwenCoder-7B</text>
+<text x="800" y="1581" class="bold" font-size="24" fill="#202926" text-anchor="middle">SQL agent</text>
+<text x="800" y="1603" class="body" font-size="18" fill="#495652" text-anchor="middle">Measure rejected and total specimens by month.</text>
+<text x="800" y="1643" class="mono" font-size="15" fill="#343f3c" text-anchor="middle">TOOLS</text>
+<text x="800" y="1670" class="bold" font-size="24" fill="#202926" text-anchor="middle">Ground and execute SQL</text>
+<text x="800" y="1692" class="body" font-size="18" fill="#495652" text-anchor="middle">Load schema, PK/FK links, metric definitions and</text>
+<text x="800" y="1714" class="body" font-size="18" fill="#495652" text-anchor="middle">categorical values. Generate SQL, check it with</text>
+<text x="800" y="1736" class="body" font-size="18" fill="#495652" text-anchor="middle">SQLGlot. Run read-only in PostgreSQL with RLS.</text>
+<text x="800" y="1780" class="mono" font-size="15" fill="#3f4970" text-anchor="middle">EVIDENCE CHECK</text>
+<text x="800" y="1807" class="bold" font-size="24" fill="#202926" text-anchor="middle">Verify the result</text>
+<text x="800" y="1829" class="body" font-size="18" fill="#495652" text-anchor="middle">Qwen3-8B checks site, dates and denominator.</text>
+<path d="M708.5 1876 L800 1845.0 L891.5 1876 L800 1907.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="800" y="1882" class="bold" font-size="17" fill="#202926" text-anchor="middle">Verified?</text>
+<text x="800" y="1950" class="mono" font-size="15" fill="#98502d" text-anchor="middle">≤ 2 RETRIES PER TASK</text>
+<text x="800" y="1977" class="bold" font-size="24" fill="#202926" text-anchor="middle">Local recovery</text>
+<text x="800" y="1999" class="body" font-size="18" fill="#495652" text-anchor="middle">1  Regenerate from prior SQL, errors and feedback.</text>
+<text x="800" y="2021" class="body" font-size="18" fill="#495652" text-anchor="middle">2  Fetch missing schema, links, values or definitions.</text>
+<text x="800" y="2043" class="body" font-size="18" fill="#495652" text-anchor="middle">     Regenerate and revalidate.</text>
+<text x="800" y="2091" class="bold" font-size="24" fill="#202926" text-anchor="middle">Verified rows or failure details</text>
+<text x="800" y="2113" class="body" font-size="18" fill="#495652" text-anchor="middle">Pass a safe reference to C only on success.</text>
+<text x="1282" y="1554" class="mono" font-size="15" fill="#3f4970" text-anchor="middle">C · WAVE 2 · Qwen3-8B</text>
+<text x="1282" y="1581" class="bold" font-size="24" fill="#202926" text-anchor="middle">Analytics agent</text>
+<text x="1282" y="1603" class="body" font-size="18" fill="#495652" text-anchor="middle">Compare rejection rates and the mix of reasons.</text>
+<text x="1282" y="1643" class="mono" font-size="15" fill="#343f3c" text-anchor="middle">TOOLS</text>
+<text x="1282" y="1670" class="bold" font-size="24" fill="#202926" text-anchor="middle">Profile and analyze</text>
+<text x="1282" y="1692" class="body" font-size="18" fill="#495652" text-anchor="middle">Python profiles schema, grain, statistics, missing</text>
+<text x="1282" y="1714" class="body" font-size="18" fill="#495652" text-anchor="middle">values, categories and permitted samples.</text>
+<text x="1282" y="1736" class="body" font-size="18" fill="#495652" text-anchor="middle">Qwen3-8B writes code. Check its AST and run</text>
+<text x="1282" y="1758" class="body" font-size="18" fill="#495652" text-anchor="middle">in an isolated sandbox.</text>
+<text x="1282" y="1780" class="mono" font-size="15" fill="#3f4970" text-anchor="middle">EVIDENCE CHECK</text>
+<text x="1282" y="1807" class="bold" font-size="24" fill="#202926" text-anchor="middle">Verify the analysis</text>
+<text x="1282" y="1829" class="body" font-size="18" fill="#495652" text-anchor="middle">Qwen3-8B checks method, units and rate change.</text>
+<path d="M1190.5 1876 L1282 1845.0 L1373.5 1876 L1282 1907.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="1282" y="1882" class="bold" font-size="17" fill="#202926" text-anchor="middle">Verified?</text>
+<text x="1282" y="1950" class="mono" font-size="15" fill="#98502d" text-anchor="middle">≤ 2 RETRIES PER TASK</text>
+<text x="1282" y="1977" class="bold" font-size="24" fill="#202926" text-anchor="middle">Local recovery</text>
+<text x="1282" y="1999" class="body" font-size="18" fill="#495652" text-anchor="middle">1  Regenerate from prior code, errors and feedback.</text>
+<text x="1282" y="2021" class="body" font-size="18" fill="#495652" text-anchor="middle">2  Request scoped data or change methodology.</text>
+<text x="1282" y="2043" class="body" font-size="18" fill="#495652" text-anchor="middle">     Revalidate before executing.</text>
+<text x="1282" y="2091" class="bold" font-size="24" fill="#202926" text-anchor="middle">Findings or failure details</text>
+<text x="1282" y="2113" class="body" font-size="18" fill="#495652" text-anchor="middle">Return the comparison and any data gaps.</text>
+<text x="84" y="2188" class="mono" font-size="17" fill="#245e4b" text-anchor="start">Evidence &amp; recovery</text>
+<text x="1516" y="2213" class="mono" font-size="15" fill="#245e4b" text-anchor="end">AFTER REQUIRED TASKS FINISH OR A BLOCKING FAILURE</text>
+<text x="800" y="2203" class="mono" font-size="15" fill="#343f3c" text-anchor="middle">PYTHON</text>
+<text x="800" y="2230" class="bold" font-size="24" fill="#202926" text-anchor="middle">Merge terminal tasks by ID</text>
+<text x="800" y="2252" class="body" font-size="18" fill="#495652" text-anchor="middle">Write terminal task status and admitted observations.</text>
+<text x="800" y="2274" class="body" font-size="18" fill="#495652" text-anchor="middle">Keep valid results. A failed dependency blocks its consumers.</text>
+<text x="1111.5" y="2279" class="bold" font-size="24" fill="#202926" text-anchor="start">Investigation state</text>
+<text x="1111.5" y="2301" class="body" font-size="18" fill="#495652" text-anchor="start">Each plan, start, result, check, retry and replan</text>
+<text x="1111.5" y="2323" class="body" font-size="18" fill="#495652" text-anchor="start">updates state and its PostgreSQL checkpoint.</text>
+<text x="800" y="2306" class="mono" font-size="15" fill="#3f4970" text-anchor="middle">Qwen3-8B · SUPERVISOR</text>
+<text x="800" y="2333" class="bold" font-size="24" fill="#202926" text-anchor="middle">Assess the evidence</text>
+<text x="800" y="2355" class="body" font-size="18" fill="#495652" text-anchor="middle">Compare computed rates with criteria in force; assess competing explanations.</text>
+<path d="M684.5 2411 L800 2373.0 L915.5 2411 L800 2449.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="800" y="2417" class="bold" font-size="17" fill="#202926" text-anchor="middle">Evidence and budget?</text>
+<text x="831" y="2374" class="mono" font-size="14" fill="#343f3c" text-anchor="start">PYTHON · BUDGET GATE</text>
+<text x="109.0" y="2384" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Qwen3-8B · SUPERVISOR</text>
+<text x="109.0" y="2411" class="bold" font-size="24" fill="#202926" text-anchor="start">Replan</text>
+<text x="109.0" y="2434" class="body" font-size="18" fill="#495652" text-anchor="start">Read plan, valid results, gaps, failures and retries.</text>
+<text x="109.0" y="2457" class="body" font-size="18" fill="#495652" text-anchor="start">Reuse valid results. Add tasks or change strategy.</text>
+<text x="109.0" y="2480" class="body" font-size="18" fill="#495652" text-anchor="start">Record the revised plan and increment the count.</text>
+<text x="109.0" y="2503" class="body" font-size="18" fill="#495652" text-anchor="start">Limits · 3 replans, 15 tasks and 120 s active.</text>
+<text x="1273" y="2412" class="bold" font-size="24" fill="#202926" text-anchor="middle">Return partial findings</text>
+<text x="1273" y="2434" class="body" font-size="18" fill="#495652" text-anchor="middle">Keep verified evidence and name the gaps.</text>
+<text x="84" y="2586" class="mono" font-size="17" fill="#245e4b" text-anchor="start">Answer &amp; release</text>
+<text x="385" y="2604" class="mono" font-size="15" fill="#343f3c" text-anchor="middle">PYTHON</text>
+<text x="385" y="2631" class="bold" font-size="24" fill="#202926" text-anchor="middle">Assemble the evidence</text>
+<text x="385" y="2653" class="body" font-size="18" fill="#495652" text-anchor="middle">Deduplicate; resolve applicable authorized revisions.</text>
+<text x="385" y="2675" class="body" font-size="18" fill="#495652" text-anchor="middle">Budget context. Preserve numbers, units and citations.</text>
+<text x="801" y="2604" class="mono" font-size="15" fill="#3f4970" text-anchor="middle">Qwen3-8B</text>
+<text x="801" y="2631" class="bold" font-size="24" fill="#202926" text-anchor="middle">Draft a grounded answer</text>
+<text x="801" y="2653" class="body" font-size="18" fill="#495652" text-anchor="middle">Cite verified evidence. State uncertainty and gaps.</text>
+<text x="801" y="2675" class="body" font-size="18" fill="#495652" text-anchor="middle">Recommend human review where warranted.</text>
+<text x="1267" y="2604" class="mono" font-size="15" fill="#874236" text-anchor="middle">PYTHON + SECURITY</text>
+<text x="1267" y="2631" class="bold" font-size="24" fill="#202926" text-anchor="middle">Validate and screen</text>
+<text x="1267" y="2653" class="body" font-size="18" fill="#495652" text-anchor="middle">Python checks structure, values and authorized citations.</text>
+<text x="1267" y="2675" class="body" font-size="18" fill="#495652" text-anchor="middle">GLiNER checks content safety and PII.</text>
+<text x="1267" y="2697" class="body" font-size="18" fill="#495652" text-anchor="middle">Python redacts or withholds, then revalidates.</text>
+<path d="M1164.5 2744 L1267 2710.0 L1369.5 2744 L1267 2778.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="1267" y="2750" class="bold" font-size="17" fill="#202926" text-anchor="middle">Valid and safe?</text>
+<text x="934" y="2751" class="bold" font-size="24" fill="#202926" text-anchor="middle">Release</text>
+<text x="1235" y="2802" class="mono" font-size="15" fill="#67478b" text-anchor="middle">Clarification → await reply [C]</text>
+<text x="1516" y="2572" class="mono" font-size="14" fill="#67478b" text-anchor="end">SUPERVISOR → [C] IF BUSINESS AMBIGUITY BLOCKS CORRECTNESS</text>
+<text x="1490" y="2751" class="bold" font-size="24" fill="#202926" text-anchor="middle">Withhold</text>
+<text x="84" y="2851" class="mono" font-size="17" fill="#245e4b" text-anchor="start">Memory &amp; feedback</text>
+<text x="296" y="2871" class="mono" font-size="15" fill="#436370" text-anchor="middle">AFTER COMPLETION</text>
+<text x="296" y="2898" class="bold" font-size="24" fill="#202926" text-anchor="middle">Persist the conversation</text>
+<text x="296" y="2920" class="body" font-size="18" fill="#495652" text-anchor="middle">Refresh the summary as needed. Extract</text>
+<text x="296" y="2942" class="body" font-size="18" fill="#495652" text-anchor="middle">semantic and episodic memory candidates.</text>
+<text x="796" y="2871" class="mono" font-size="15" fill="#874236" text-anchor="middle">SECURITY</text>
+<text x="796" y="2898" class="bold" font-size="24" fill="#202926" text-anchor="middle">Screen memory candidates</text>
+<text x="796" y="2920" class="body" font-size="18" fill="#495652" text-anchor="middle">GLiNER detects injection and PII.</text>
+<text x="796" y="2942" class="body" font-size="18" fill="#495652" text-anchor="middle">Python checks owner, type, evidence and CRUD.</text>
+<path d="M1085.5 2893 L1188 2859.0 L1290.5 2893 L1188 2927.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="1188" y="2899" class="bold" font-size="17" fill="#202926" text-anchor="middle">Accept?</text>
+<text x="1431" y="2875" class="bold" font-size="24" fill="#202926" text-anchor="middle">Store memory</text>
+<text x="1431" y="2897" class="body" font-size="18" fill="#495652" text-anchor="middle">PostgreSQL is authoritative.</text>
+<text x="1431" y="2919" class="body" font-size="18" fill="#495652" text-anchor="middle">BGE-M3 → Qdrant.</text>
+<text x="1188" y="2977" class="bold" font-size="24" fill="#202926" text-anchor="middle">Discard candidate</text>
+<text x="387" y="2987" class="bold" font-size="24" fill="#202926" text-anchor="middle">Collect feedback</text>
+<text x="387" y="3009" class="body" font-size="18" fill="#495652" text-anchor="middle">Released answer → offline evaluation.</text>
+<text x="84" y="3074" class="mono" font-size="17" fill="#245e4b" text-anchor="start">[C] Clarification during an investigation</text>
+<text x="1516" y="3074" class="mono" font-size="15" fill="#67478b" text-anchor="end">WAITING PAUSES THE ACTIVE DEADLINE AND CONSUMES NO RETRY</text>
+<text x="295" y="3112" class="mono" font-size="15" fill="#67478b" text-anchor="middle">BUSINESS AMBIGUITY</text>
+<text x="295" y="3139" class="bold" font-size="24" fill="#202926" text-anchor="middle">Generate the question</text>
+<text x="295" y="3161" class="body" font-size="18" fill="#495652" text-anchor="middle">Originating agent or Supervisor emits</text>
+<text x="295" y="3183" class="body" font-size="18" fill="#495652" text-anchor="middle">CLARIFICATION_REQUIRED with a question.</text>
+<text x="792" y="3112" class="mono" font-size="15" fill="#67478b" text-anchor="middle">LANGGRAPH + POSTGRESQL</text>
+<text x="792" y="3139" class="bold" font-size="24" fill="#202926" text-anchor="middle">Pause and checkpoint</text>
+<text x="792" y="3161" class="body" font-size="18" fill="#495652" text-anchor="middle">Stop scheduling additional tasks.</text>
+<text x="792" y="3183" class="body" font-size="18" fill="#495652" text-anchor="middle">Checkpoint shared state in PostgreSQL.</text>
+<text x="792" y="3205" class="body" font-size="18" fill="#495652" text-anchor="middle">Then LangGraph interrupts execution.</text>
+<text x="1286" y="3112" class="mono" font-size="15" fill="#67478b" text-anchor="middle">RESPONSE CHECKS → RELEASE</text>
+<text x="1286" y="3139" class="bold" font-size="24" fill="#202926" text-anchor="middle">Return the question</text>
+<text x="1286" y="3161" class="body" font-size="18" fill="#495652" text-anchor="middle">Use response checks and release.</text>
+<text x="1286" y="3183" class="body" font-size="18" fill="#495652" text-anchor="middle">Then wait for the user’s answer.</text>
+<text x="1286" y="3245" class="mono" font-size="15" fill="#67478b" text-anchor="middle">USER INPUT GUARDRAILS</text>
+<text x="1286" y="3272" class="bold" font-size="24" fill="#202926" text-anchor="middle">Screen the user’s reply</text>
+<text x="1286" y="3294" class="body" font-size="18" fill="#495652" text-anchor="middle">Reapply admission and the same input checks.</text>
+<text x="1286" y="3316" class="body" font-size="18" fill="#495652" text-anchor="middle">Blocked reply → remain paused.</text>
+<text x="792" y="3245" class="mono" font-size="15" fill="#67478b" text-anchor="middle">PYTHON + SHARED STATE</text>
+<text x="792" y="3272" class="bold" font-size="24" fill="#202926" text-anchor="middle">Update and revalidate</text>
+<text x="792" y="3294" class="body" font-size="18" fill="#495652" text-anchor="middle">Apply admitted constraints to shared state.</text>
+<text x="792" y="3316" class="body" font-size="18" fill="#495652" text-anchor="middle">Recheck permissions and data freshness.</text>
+<text x="792" y="3338" class="body" font-size="18" fill="#495652" text-anchor="middle">Retain successful, still-valid outputs.</text>
+<path d="M176.0 3266 L295 3229.0 L414.0 3266 L295 3303.0Z" fill="#fdfdfb" stroke="#495652" stroke-width="1.5"/>
+<text x="295" y="3272" class="bold" font-size="17" fill="#202926" text-anchor="middle">Revalidation passed?</text>
+<text x="295" y="3364" class="mono" font-size="15" fill="#67478b" text-anchor="middle">LANGGRAPH</text>
+<text x="295" y="3391" class="bold" font-size="24" fill="#202926" text-anchor="middle">Resume from checkpoint</text>
+<text x="295" y="3413" class="body" font-size="18" fill="#495652" text-anchor="middle">Continue from the interrupted step.</text>
+<text x="792" y="3364" class="mono" font-size="15" fill="#67478b" text-anchor="middle">PERMISSION OR FRESHNESS CHECK FAILED</text>
+<text x="792" y="3391" class="bold" font-size="24" fill="#202926" text-anchor="middle">Keep execution blocked</text>
+<text x="792" y="3413" class="body" font-size="18" fill="#495652" text-anchor="middle">Record failed revalidation. Do not resume.</text>
+<text x="84" y="3490" class="mono" font-size="16" fill="#245e4b" text-anchor="start">OBSERVABILITY</text>
+<text x="265" y="3490" class="bold" font-size="18" fill="#202926" text-anchor="start">OpenTelemetry · Jaeger · Prometheus · Grafana</text>
+<text x="265" y="3517" class="body" font-size="18" fill="#495652" text-anchor="start">Trace execution, latency, failures, retries, tokens and resource use across all stages.</text>
+<text x="84" y="3568" class="mono" font-size="16" fill="#245e4b" text-anchor="start">KEY</text>
+<text x="265" y="3568" class="body" font-size="16" fill="#245e4b" text-anchor="start">Dashed = state I/O  ·  Rust dashed = local retry  ·  Green return = replan</text>
+<text x="1516" y="3568" class="body" font-size="16" fill="#67478b" text-anchor="end">Purple [C] = clarification pause and resume</text>
+<text x="746" y="517" class="mono" font-size="15" fill="#874236" text-anchor="start">No</text>
+<text x="477" y="557" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Yes</text>
+<text x="968" y="681" class="mono" font-size="15" fill="#495652" text-anchor="start">General</text>
+<text x="968" y="739" class="mono" font-size="15" fill="#495652" text-anchor="start">Unclear</text>
+<text x="968" y="797" class="mono" font-size="15" fill="#495652" text-anchor="start">Simple</text>
+<text x="626" y="873" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Complex</text>
+<text x="955" y="869" class="mono" font-size="15" fill="#495652" text-anchor="start">Simple</text>
+<text x="84" y="928" class="mono" font-size="15" fill="#245e4b" text-anchor="start">SEMANTIC / EPISODIC / BOTH</text>
+<text x="744" y="920" class="mono" font-size="15" fill="#245e4b" text-anchor="start">NONE · skip</text>
+<text x="492" y="1005" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Admitted memories</text>
+<text x="810" y="1108" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Complex</text>
+<text x="891" y="980" class="mono" font-size="15" fill="#495652" text-anchor="start">Simple</text>
+<text x="422" y="1271" class="mono" font-size="15" fill="#874236" text-anchor="start">No</text>
+<text x="977" y="1105" class="mono" font-size="15" fill="#436370" text-anchor="start">Plan</text>
+<text x="960" y="1220" class="mono" font-size="15" fill="#436370" text-anchor="start">Checks</text>
+<text x="625" y="1331" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Yes</text>
+<text x="949" y="1325" class="mono" font-size="15" fill="#436370" text-anchor="start">Plan</text>
+<text x="333" y="1930" class="mono" font-size="15" fill="#98502d" text-anchor="start">Retryable + budget</text>
+<text x="503" y="1958" class="mono" font-size="15" fill="#98502d" text-anchor="start">Retry</text>
+<text x="141" y="1883" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Yes</text>
+<text x="372" y="2059" class="mono" font-size="15" fill="#495652" text-anchor="start">Failed / exhausted</text>
+<text x="815" y="1918" class="mono" font-size="15" fill="#98502d" text-anchor="start">Retryable + budget</text>
+<text x="985" y="1958" class="mono" font-size="15" fill="#98502d" text-anchor="start">Retry</text>
+<text x="623" y="1864" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Yes</text>
+<text x="854" y="2059" class="mono" font-size="15" fill="#495652" text-anchor="start">Failed / exhausted</text>
+<text x="1297" y="1918" class="mono" font-size="15" fill="#98502d" text-anchor="start">Retryable + budget</text>
+<text x="1467" y="1958" class="mono" font-size="15" fill="#98502d" text-anchor="start">Retry</text>
+<text x="1105" y="1864" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Yes</text>
+<text x="1336" y="2059" class="mono" font-size="15" fill="#495652" text-anchor="start">Failed / exhausted</text>
+<text x="336" y="1523" class="mono" font-size="15" fill="#245e4b" text-anchor="start">A</text>
+<text x="815" y="1523" class="mono" font-size="15" fill="#245e4b" text-anchor="start">B</text>
+<text x="1061" y="1514" class="mono" font-size="15" fill="#436370" text-anchor="start">Verified dataset reference</text>
+<text x="1065" y="2242" class="mono" font-size="15" fill="#436370" text-anchor="start">Write</text>
+<text x="535" y="2398" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Gaps · budget left</text>
+<text x="114" y="1170" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Validate revised plan</text>
+<text x="927" y="2398" class="mono" font-size="15" fill="#495652" text-anchor="start">Gaps · no budget</text>
+<text x="568" y="2479" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Finish · evidence consistent</text>
+<text x="1160" y="2515" class="mono" font-size="15" fill="#495652" text-anchor="start">Partial</text>
+<text x="1057" y="2732" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Yes</text>
+<text x="1380" y="2732" class="mono" font-size="15" fill="#874236" text-anchor="start">No</text>
+<text x="422" y="2789" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Completed investigation</text>
+<text x="1296" y="2876" class="mono" font-size="15" fill="#245e4b" text-anchor="start">Yes</text>
+<text x="1203" y="2949" class="mono" font-size="15" fill="#874236" text-anchor="start">No</text>
+<text x="985" y="3120" class="mono" font-size="15" fill="#67478b" text-anchor="start">Interrupt</text>
+<text x="1305" y="3222" class="mono" font-size="15" fill="#67478b" text-anchor="start">On reply</text>
+<text x="992" y="3253" class="mono" font-size="15" fill="#67478b" text-anchor="start">Admitted</text>
+<text x="311" y="3331" class="mono" font-size="15" fill="#67478b" text-anchor="start">Yes</text>
+<text x="445" y="3303" class="mono" font-size="15" fill="#67478b" text-anchor="start">No</text>
+</svg>
